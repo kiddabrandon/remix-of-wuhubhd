@@ -1,8 +1,10 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
 import { ArrowLeft, Users } from "lucide-react";
-import { youtubeChannel } from "@/lib/youtube.functions";
+import { Button } from "@/components/ui/button";
+import { youtubeChannel, youtubeChannelShorts } from "@/lib/youtube.functions";
 
 export const Route = createFileRoute("/_authenticated/youtube/channel/$channelId")({
   head: () => ({
@@ -20,12 +22,20 @@ export const Route = createFileRoute("/_authenticated/youtube/channel/$channelId
 
 function ChannelPage() {
   const { channelId } = Route.useParams();
-  const navigate = useNavigate();
+  const [tab, setTab] = useState<"videos" | "shorts">("videos");
   const fetchChannel = useServerFn(youtubeChannel);
+  const fetchShorts = useServerFn(youtubeChannelShorts);
 
   const { data: channel, isFetching } = useQuery({
     queryKey: ["youtube-channel", channelId],
     queryFn: () => fetchChannel({ data: { id: channelId } }),
+    staleTime: 15 * 60_000,
+  });
+
+  const { data: shorts, isFetching: shortsLoading } = useQuery({
+    queryKey: ["youtube-channel-shorts", channelId],
+    queryFn: () => fetchShorts({ data: { id: channelId } }),
+    enabled: Boolean(channel) && tab === "shorts",
     staleTime: 15 * 60_000,
   });
 
@@ -62,33 +72,63 @@ function ChannelPage() {
             </div>
           </div>
 
-          <h2 className="mb-3 mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-            Recent videos
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {channel.videos.map((v) => (
-              <button
-                key={v.id}
+          <div role="tablist" aria-label="Channel videos" className="mt-6 flex gap-2 border-b border-border">
+            {(["videos", "shorts"] as const).map((value) => (
+              <Button
+                key={value}
                 type="button"
-                onClick={() => navigate({ to: "/youtube/$id", params: { id: v.id } })}
-                className="group text-left"
+                role="tab"
+                aria-selected={tab === value}
+                variant={tab === value ? "secondary" : "ghost"}
+                onClick={() => setTab(value)}
+                className={`h-10 rounded-none border-b-2 px-4 capitalize ${tab === value ? "border-accent text-foreground" : "border-transparent text-muted-foreground"}`}
               >
-                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/5">
-                  <img
-                    src={v.thumbnail}
-                    alt={v.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-2 line-clamp-2 text-sm font-medium">{v.title}</div>
-                {v.published && <div className="mt-0.5 truncate text-xs text-neutral-500">{v.published}</div>}
-              </button>
+                {value}
+              </Button>
             ))}
-            {channel.videos.length === 0 && (
-              <p className="col-span-full text-sm text-neutral-500">No videos found for this channel.</p>
-            )}
           </div>
+
+          {tab === "videos" ? (
+            <div role="tabpanel" className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {channel.videos.map((v) => (
+                <Link key={v.id} to="/youtube/$id" params={{ id: v.id }} className="group block min-w-0">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-card ring-1 ring-border">
+                    <img
+                      src={v.thumbnail}
+                      alt={v.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="mt-2 line-clamp-2 text-sm font-medium">{v.title}</div>
+                  {v.published && <div className="mt-0.5 truncate text-xs text-muted-foreground">{v.published}</div>}
+                </Link>
+              ))}
+              {channel.videos.length === 0 && (
+                <p className="col-span-full text-sm text-muted-foreground">No videos found for this channel.</p>
+              )}
+            </div>
+          ) : (
+            <div role="tabpanel" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {shortsLoading && !shorts?.length && <p className="col-span-full text-sm text-muted-foreground">Loading Shorts…</p>}
+              {!shortsLoading && !shorts?.length && <p className="col-span-full text-sm text-muted-foreground">No Shorts found for this channel.</p>}
+              {shorts?.map((short) => (
+                <Link
+                  key={short.id}
+                  to="/youtube/$id"
+                  params={{ id: short.id }}
+                  search={{ shorts: 1 } as never}
+                  className="group min-w-0"
+                >
+                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-lg bg-card ring-1 ring-border">
+                    <img src={short.thumbnail} alt={short.title} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="mt-1.5 line-clamp-2 text-xs font-medium sm:text-sm">{short.title}</div>
+                  {short.views && <div className="mt-0.5 truncate text-[11px] text-muted-foreground">{short.views}</div>}
+                </Link>
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

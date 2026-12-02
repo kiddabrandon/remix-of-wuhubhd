@@ -1,0 +1,4 @@
+- [ ] Add Videos and Shorts tabs to YouTube channel pages.
+- [ ] Make the Shorts feed immersive on mobile while retaining desktop controls and search.
+- [ ] Compact YouTube video results on mobile.
+- [ ] Verify desktop YouTube playback and check preview/build diagnostics.

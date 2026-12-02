@@ -1,8 +1,9 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Search, Youtube as YoutubeIcon, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { searchYoutube, searchYoutubeChannels, searchYoutubeShorts } from "@/lib/youtube.functions";
 import { ShortsRow } from "@/components/youtube/ShortsRow";
 import { ChannelLink } from "@/components/youtube/ChannelLink";
@@ -29,7 +30,6 @@ function YoutubePage() {
   const search = useServerFn(searchYoutube);
   const searchShorts = useServerFn(searchYoutubeShorts);
   const searchChannels = useServerFn(searchYoutubeChannels);
-  const navigate = useNavigate();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("official trailer 2026");
   const [tab, setTab] = useState<Tab>("videos");
@@ -96,41 +96,43 @@ function YoutubePage() {
             className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-neutral-600"
           />
         </label>
-        <button type="submit" className="shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold text-black" style={{ background: "var(--accent)" }}>
+        <Button type="submit" className="shrink-0 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground hover:bg-accent/90">
           Search
-        </button>
+        </Button>
       </form>
 
       <div className="mt-4 flex gap-2">
         {(["videos", "shorts", "channels"] as Tab[]).map((t) => (
-          <button
+          <Button
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
-              tab === t ? "border-transparent bg-white/15 text-white" : "border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10"
+            variant={tab === t ? "secondary" : "ghost"}
+            className={`h-8 rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+              tab === t ? "border-border bg-secondary text-secondary-foreground" : "border-border bg-card/60 text-muted-foreground hover:bg-card"
             }`}
           >
             {t}
-          </button>
+          </Button>
         ))}
       </div>
 
       <div className="scrollbar-none mt-3 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {SUGGESTIONS.map((s) => (
-          <button
+          <Button
             key={s}
             type="button"
             onClick={() => {
               setTerm(s);
               setQuery(s);
             }}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-xs transition ${
-              query === s ? "border-transparent bg-white/15 text-white" : "border-white/10 bg-white/5 text-neutral-300 hover:bg-white/10"
+            variant={query === s ? "secondary" : "ghost"}
+            className={`h-8 shrink-0 rounded-full border px-3 py-1.5 text-xs transition ${
+              query === s ? "border-border bg-secondary text-secondary-foreground" : "border-border bg-card/60 text-muted-foreground hover:bg-card"
             }`}
           >
             {s}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -164,10 +166,11 @@ function YoutubePage() {
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {shorts.length === 0 && <p className="text-sm text-neutral-500">No Shorts found.</p>}
           {shorts.map((s) => (
-            <button
+            <Link
               key={s.id}
-              type="button"
-              onClick={() => navigate({ to: "/youtube/$id", params: { id: s.id }, search: { shorts: 1 } as never })}
+              to="/youtube/$id"
+              params={{ id: s.id }}
+              search={{ shorts: 1 } as never}
               className="group text-left"
             >
               <div className="relative w-full overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/5" style={{ aspectRatio: "9/16" }}>
@@ -175,7 +178,7 @@ function YoutubePage() {
               </div>
               <div className="mt-1.5 line-clamp-2 text-xs font-medium">{s.title}</div>
               {s.views && <div className="text-[11px] text-neutral-500">{s.views}</div>}
-            </button>
+            </Link>
           ))}
         </div>
       ) : (
@@ -187,14 +190,16 @@ function YoutubePage() {
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {videos.map((v) => (
-              <div key={v.id} className="group text-left">
-                <button type="button" onClick={() => navigate({ to: "/youtube/$id", params: { id: v.id } })} className="block w-full text-left">
-                  <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/5">
+              <div key={v.id} className="min-w-0">
+                <Link to="/youtube/$id" params={{ id: v.id }} className="group grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-3 sm:block">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-card ring-1 ring-border">
                     <img src={v.thumbnail} alt={v.title} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-[1.03]" />
                   </div>
-                  <div className="mt-2 line-clamp-2 text-sm font-medium">{v.title}</div>
-                </button>
-                <div className="mt-0.5 truncate text-xs text-neutral-500">
+                  <div className="min-w-0 sm:mt-2">
+                    <div className="line-clamp-3 text-xs font-medium sm:line-clamp-2 sm:text-sm">{v.title}</div>
+                  </div>
+                </Link>
+                <div className="ml-[7.75rem] mt-1 truncate text-[11px] text-muted-foreground sm:ml-0 sm:mt-0.5 sm:text-xs">
                   <ChannelLink channelId={v.channelId} name={v.channel} />
                   {v.published ? ` · ${v.published}` : ""}
                 </div>

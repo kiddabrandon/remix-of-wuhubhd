@@ -42,8 +42,10 @@ export function BottomDock() {
     navigate({ to: "/auth", replace: true });
   };
 
-  // Hide the dock on the auth pages
-  if (loc.pathname.startsWith("/auth")) return null;
+  // Full-screen Shorts keeps the video and native player controls unobstructed.
+  const immersiveShorts = loc.pathname === "/youtube/shorts" ||
+    (loc.pathname.startsWith("/youtube/") && loc.searchStr.includes("shorts=1"));
+  if (loc.pathname.startsWith("/auth") || immersiveShorts) return null;
 
   const dockHidden = browse || profile || search;
 

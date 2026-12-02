@@ -419,6 +419,60 @@ export const youtubeChannel = createServerFn({ method: "GET" })
     }
   });
 
+/** Load the channel's own Shorts tab rather than mixing in search results. */
+export const youtubeChannelShorts = createServerFn({ method: "GET" })
+  .inputValidator((d: unknown) => ChannelSchema.parse(d))
+  .handler(async ({ data }): Promise<YoutubeShort[]> => {
+    try {
+      const res = await fetch(`https://www.youtube.com/youtubei/v1/browse?key=${INNERTUBE_KEY}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          context: WEB_CONTEXT,
+          browseId: data.id,
+          params: "EgZzaG9ydHPyBgUKA5oBAA%3D%3D",
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!res.ok) return [];
+
+      const json = (await res.json()) as Record<string, unknown>;
+      const out: YoutubeShort[] = [];
+      deepFind(json, ["shortsLockupViewModel", "reelItemRenderer"], (kind, value) => {
+        const item = value as any;
+        const id =
+          kind === "reelItemRenderer"
+            ? item.videoId
+            : item.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId ??
+              item.entityId?.replace(/^shorts-shelf-item-/, "");
+        if (typeof id !== "string" || !id) return;
+
+        const thumbs =
+          item.thumbnail?.thumbnails ??
+          item.thumbnailViewModel?.image?.sources ??
+          item.onTap?.innertubeCommand?.reelWatchEndpoint?.thumbnail?.thumbnails;
+        out.push({
+          id,
+          title:
+            item.headline?.simpleText ??
+            item.headline?.runs?.map((run: { text?: string }) => run.text ?? "").join("") ??
+            item.overlayMetadata?.primaryText?.content ??
+            item.accessibilityText ??
+            "Short",
+          channel: "YouTube",
+          channelId: data.id,
+          thumbnail: bestThumb(thumbs, id),
+          views: item.viewCountText?.simpleText ?? item.overlayMetadata?.secondaryText?.content ?? null,
+        });
+      });
+
+      const seen = new Set<string>();
+      return out.filter((short) => (seen.has(short.id) ? false : (seen.add(short.id), true))).slice(0, 40);
+    } catch {
+      return [];
+    }
+  });
+
 // ---------------------------------------------------------------------------
 // Channel search + rich video metadata
 // ---------------------------------------------------------------------------
