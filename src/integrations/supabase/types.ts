@@ -22,6 +22,7 @@ export type Database = {
           message: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -43,19 +44,20 @@ export type Database = {
           id: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           id?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -73,6 +75,7 @@ export type Database = {
           tmdb_id: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           episode?: number | null
@@ -115,6 +118,7 @@ export type Database = {
           unlimited: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_kes: number
           created_at?: string
@@ -153,6 +157,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -177,17 +182,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -200,6 +206,7 @@ export type Database = {
           visitor_id: string
           visits: number
         }
+        ComputedFields: never
         Insert: {
           first_seen?: string
           id?: string
@@ -229,6 +236,7 @@ export type Database = {
           tagline: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           backdrop_path?: string | null
           content_id: number
@@ -260,6 +268,7 @@ export type Database = {
           room_code: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -301,6 +310,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           content_id: number
@@ -338,16 +348,17 @@ export type Database = {
           display_name: string | null
           email: string | null
           id: string
-          preferences: Json
+          preferences: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
           display_name?: string | null
           email?: string | null
           id: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -356,7 +367,7 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -369,6 +380,7 @@ export type Database = {
           latency_ms: number | null
           server_name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           is_online?: boolean
@@ -390,7 +402,7 @@ export type Database = {
           backdrop_path: string | null
           duration_seconds: number
           episode: number | null
-          episode_positions: Json
+          episode_positions: NonNullable<Json>
           fully_watched: boolean
           id: string
           media_type: string
@@ -404,11 +416,12 @@ export type Database = {
           user_id: string
           watched_episodes: Json | null
         }
+        ComputedFields: never
         Insert: {
           backdrop_path?: string | null
           duration_seconds?: number
           episode?: number | null
-          episode_positions?: Json
+          episode_positions?: NonNullable<Json>
           fully_watched?: boolean
           id?: string
           media_type: string
@@ -426,7 +439,7 @@ export type Database = {
           backdrop_path?: string | null
           duration_seconds?: number
           episode?: number | null
-          episode_positions?: Json
+          episode_positions?: NonNullable<Json>
           fully_watched?: boolean
           id?: string
           media_type?: string
@@ -449,6 +462,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -474,6 +488,7 @@ export type Database = {
           user_id: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -501,17 +516,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_guest_stats: { Args: never; Returns: Json }
-      admin_stats: { Args: never; Returns: Json }
+      admin_guest_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_user_emails: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
           last_sign_in_at: string
         }[]
       }
-      download_entitlement: { Args: never; Returns: Json }
+      download_entitlement: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
