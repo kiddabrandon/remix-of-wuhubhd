@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "WuHubHD",
-  "short_name": "WuHubHD",
+  "name": "BarizzyHd",
+  "short_name": "BarizzyHd",
   "description": "Premium OLED-black streaming for movies, TV, anime and YouTube.",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -24,14 +24,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "WuHubHD on the big screen"
+      "label": "BarizzyHd on the big screen"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "WuHubHD on mobile"
+      "label": "BarizzyHd on mobile"
     }
   ]
 }

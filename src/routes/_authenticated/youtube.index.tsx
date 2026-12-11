@@ -11,10 +11,10 @@ import { ChannelLink } from "@/components/youtube/ChannelLink";
 export const Route = createFileRoute("/_authenticated/youtube/")({
   head: () => ({
     meta: [
-      { title: "YouTube — WuHubHD" },
-      { name: "description", content: "Search and watch YouTube videos, Shorts and channels without leaving WuHubHD." },
-      { property: "og:title", content: "YouTube — WuHubHD" },
-      { property: "og:description", content: "Search YouTube videos, Shorts and channels and play them inside WuHubHD." },
+      { title: "YouTube — BarizzyHd" },
+      { name: "description", content: "Search and watch YouTube videos, Shorts and channels without leaving BarizzyHd." },
+      { property: "og:title", content: "YouTube — BarizzyHd" },
+      { property: "og:description", content: "Search YouTube videos, Shorts and channels and play them inside BarizzyHd." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

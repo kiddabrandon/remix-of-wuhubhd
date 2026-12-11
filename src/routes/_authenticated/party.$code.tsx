@@ -30,7 +30,7 @@ type PartyRow = {
 export const Route = createFileRoute("/_authenticated/party/$code")({
   head: () => ({
     meta: [
-      { title: "Watch Party — WuHubHD" },
+      { title: "Watch Party — BarizzyHd" },
       { name: "description", content: "Watch together with friends." },
       { name: "robots", content: "noindex" },
     ],

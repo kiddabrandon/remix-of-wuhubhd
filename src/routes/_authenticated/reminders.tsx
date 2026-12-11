@@ -15,10 +15,10 @@ import {
 export const Route = createFileRoute("/_authenticated/reminders")({
   head: () => ({
     meta: [
-      { title: "My Reminders — WuHubHD" },
+      { title: "My Reminders — BarizzyHd" },
       { name: "description", content: "Upcoming movies, series, anime and cartoons you're waiting for, with release countdowns." },
-      { property: "og:title", content: "My Reminders — WuHubHD" },
-      { property: "og:description", content: "Keep track of upcoming releases you set reminders for on WuHubHD." },
+      { property: "og:title", content: "My Reminders — BarizzyHd" },
+      { property: "og:description", content: "Keep track of upcoming releases you set reminders for on BarizzyHd." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

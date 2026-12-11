@@ -66,8 +66,8 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — WuHubHD" },
-      { name: "description", content: "WuHubHD administrator panel." },
+      { title: "Admin — BarizzyHd" },
+      { name: "description", content: "BarizzyHd administrator panel." },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),
@@ -233,7 +233,7 @@ function Panel({ onSignOut }: { onSignOut: () => void }) {
             <div>
               <div className="font-display text-lg font-bold leading-none">Admin</div>
               <div className="text-[10px] uppercase tracking-widest text-neutral-500">
-                WuHubHD control panel
+                BarizzyHd control panel
               </div>
             </div>
           </div>

@@ -26,7 +26,7 @@ function timedFetch(url: string, ms = ADDON_TIMEOUT_MS) {
     headers: {
       accept: "application/json,*/*",
       // Some add-on hosts sit behind bot protection that rejects blank agents.
-      "user-agent": "WuHubHD/1.0 (+addon-client)",
+      "user-agent": "BarizzyHd/1.0 (+addon-client)",
     },
   });
 }
@@ -383,7 +383,7 @@ async function probeStream(stream: AddonStream, title: string): Promise<StreamPr
       method: "GET",
       redirect: "follow",
       signal: AbortSignal.timeout(ADDON_TIMEOUT_MS),
-      headers: { range: "bytes=0-1023", "user-agent": "WuHubHD/1.0 (+playback-check)" },
+      headers: { range: "bytes=0-1023", "user-agent": "BarizzyHd/1.0 (+playback-check)" },
     });
     const contentType = res.headers.get("content-type");
     const contentLength = res.headers.get("content-length");

@@ -11,8 +11,8 @@ function Callback() {
   const navigate = useNavigate();
   useEffect(() => {
     const go = () => {
-      const dest = (typeof window !== "undefined" && sessionStorage.getItem("cinehub.next")) || "/";
-      sessionStorage.removeItem("cinehub.next");
+      const dest = (typeof window !== "undefined" && sessionStorage.getItem("Barizzy.next")) || "/";
+      sessionStorage.removeItem("Barizzy.next");
       navigate({ to: dest.startsWith("/") ? dest : "/", replace: true });
     };
     supabase.auth.getSession().then(({ data }) => {

@@ -39,7 +39,7 @@ export type SiteConfig = {
   [k: string]: unknown;
 };
 
-const EVENT = "cinehub:site-config-change";
+const EVENT = "Barizzy:site-config-change";
 
 // Cache the parsed object so useSyncExternalStore snapshots are referentially
 // stable between renders (React would otherwise throw "getSnapshot should be

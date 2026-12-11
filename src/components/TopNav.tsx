@@ -41,7 +41,7 @@ export function TopNav() {
             >
               ◐
             </span>
-            <span>WuHubHD</span>
+            <span>BarizzyHd</span>
           </Link>
 
           <nav className="hidden gap-1 md:flex">

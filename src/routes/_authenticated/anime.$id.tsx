@@ -24,10 +24,10 @@ const detailQO = (id: number) =>
 export const Route = createFileRoute("/_authenticated/anime/$id")({
   head: ({ params }) => ({
     meta: [
-      { title: `Anime #${params.id} — WuHubHD` },
-      { name: "description", content: "Watch anime episodes and explore related series on WuHubHD." },
-      { property: "og:title", content: `Anime #${params.id} — WuHubHD` },
-      { property: "og:description", content: "Watch anime episodes and explore related series on WuHubHD." },
+      { title: `Anime #${params.id} — BarizzyHd` },
+      { name: "description", content: "Watch anime episodes and explore related series on BarizzyHd." },
+      { property: "og:title", content: `Anime #${params.id} — BarizzyHd` },
+      { property: "og:description", content: "Watch anime episodes and explore related series on BarizzyHd." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

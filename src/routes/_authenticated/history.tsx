@@ -7,9 +7,9 @@ import { poster } from "@/lib/tmdb-utils";
 export const Route = createFileRoute("/_authenticated/history")({
   head: () => ({
     meta: [
-      { title: "Continue Watching — WuHubHD" },
-      { name: "description", content: "Pick up where you left off on WuHubHD." },
-      { property: "og:title", content: "Continue Watching — WuHubHD" },
+      { title: "Continue Watching — BarizzyHd" },
+      { name: "description", content: "Pick up where you left off on BarizzyHd." },
+      { property: "og:title", content: "Continue Watching — BarizzyHd" },
       { property: "og:description", content: "Resume every movie and episode exactly where you stopped." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -1,4 +1,4 @@
-// Multi-server streaming registry for WuHubHD.
+// Multi-server streaming registry for BarizzyHd.
 // Each server exposes URL builders for movies and TV episodes.
 // Users can reorder the priority list from Settings.
 

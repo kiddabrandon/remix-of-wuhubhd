@@ -1,4 +1,4 @@
-export const SITE_NAME = "WuHubHD";
+export const SITE_NAME = "BarizzyHd";
 export const SITE_URL = "https://wuhubhd.site";
 
 const LOCAL_HOSTS = ["localhost", "127.0.0.1"];

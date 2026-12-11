@@ -10,9 +10,9 @@ import { poster } from "@/lib/tmdb-utils";
 export const Route = createFileRoute("/_authenticated/downloads")({
   head: () => ({
     meta: [
-      { title: "Downloads — WuHubHD" },
+      { title: "Downloads — BarizzyHd" },
       { name: "description", content: "Manage your download credits, purchase plans, and view your download history." },
-      { property: "og:title", content: "Downloads — WuHubHD" },
+      { property: "og:title", content: "Downloads — BarizzyHd" },
       { property: "og:description", content: "Buy download credits and hand off titles to SPlayer for offline viewing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

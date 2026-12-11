@@ -1,10 +1,10 @@
-// Stremio add-ons and Nuvio provider packs bundled with WuHubHD.
+// Stremio add-ons and Nuvio provider packs bundled with BarizzyHd.
 // Every user gets the full set — streams are resolved server-side and played
-// directly inside WuHubHD's own player. No install step is required for
+// directly inside BarizzyHd's own player. No install step is required for
 // anything that can return an http(s)/HLS stream.
 
 export type AddonStreamKind =
-  | "http" // direct HTTP / HLS urls → playable inside WuHubHD
+  | "http" // direct HTTP / HLS urls → playable inside BarizzyHd
   | "torrent" // magnet / infoHash only → external app required
   | "metadata" // catalogues & artwork, no streams
   | "subtitles"; // subtitle tracks only
@@ -56,7 +56,7 @@ export const NUVIO_PLUGINS: Addon[] = [
 /** Everything ships enabled for every account, forever. */
 export const ALL_ADDONS: Addon[] = [...STREMIO_ADDONS, ...NUVIO_PLUGINS];
 
-/** Add-ons whose streams *might* be resolvable and played by WuHubHD's own player. */
+/** Add-ons whose streams *might* be resolvable and played by BarizzyHd's own player. */
 export const IN_APP_ADDONS: Addon[] = ALL_ADDONS.filter((a) => a.streamKind === "http");
 
 export type Compatibility = {
@@ -72,7 +72,7 @@ export function checkCompatibility(addon: Addon): Compatibility {
       return {
         playable: true,
         label: "Playable in app",
-        guidance: "Returns direct HTTP/HLS links, so WuHubHD streams it natively.",
+        guidance: "Returns direct HTTP/HLS links, so BarizzyHd streams it natively.",
       };
     case "torrent":
       return {

@@ -7,9 +7,9 @@ import { getParty } from "@/lib/party.functions";
 export const Route = createFileRoute("/_authenticated/party/")({
   head: () => ({
     meta: [
-      { title: "Join a Watch Party — WuHubHD" },
-      { name: "description", content: "Enter a 6-character invite code to join a WuHubHD watch party." },
-      { property: "og:title", content: "Join a Watch Party — WuHubHD" },
+      { title: "Join a Watch Party — BarizzyHd" },
+      { name: "description", content: "Enter a 6-character invite code to join a BarizzyHd watch party." },
+      { property: "og:title", content: "Join a Watch Party — BarizzyHd" },
       { property: "og:description", content: "Type your invite code and watch together in sync." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

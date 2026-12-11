@@ -8,9 +8,9 @@ import { PosterCard } from "@/components/PosterCard";
 export const Route = createFileRoute("/_authenticated/search")({
   head: () => ({
     meta: [
-      { title: "Search — WuHubHD" },
-      { name: "description", content: "Search movies and TV shows on WuHubHD." },
-      { property: "og:title", content: "Search — WuHubHD" },
+      { title: "Search — BarizzyHd" },
+      { name: "description", content: "Search movies and TV shows on BarizzyHd." },
+      { property: "og:title", content: "Search — BarizzyHd" },
       { property: "og:description", content: "Search movies and TV shows." },
     ],
   }),

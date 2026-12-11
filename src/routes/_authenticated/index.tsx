@@ -48,9 +48,9 @@ const popTvQO = queryOptions({
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
-      { title: "WuHubHD — Discover movies, TV and anime" },
+      { title: "BarizzyHd — Discover movies, TV and anime" },
       { name: "description", content: "Trending movies, TV shows, anime and upcoming releases, all in one place." },
-      { property: "og:title", content: "WuHubHD — Discover movies, TV and anime" },
+      { property: "og:title", content: "BarizzyHd — Discover movies, TV and anime" },
       { property: "og:description", content: "Trending movies, TV shows, anime and upcoming releases, all in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

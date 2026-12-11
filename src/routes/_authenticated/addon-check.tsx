@@ -7,9 +7,9 @@ import { getAddonStatus, verifyProviderPacks, verifyStreamPlayback } from "@/lib
 export const Route = createFileRoute("/_authenticated/addon-check")({
   head: () => ({
     meta: [
-      { title: "Add-on diagnostics — WuHubHD" },
+      { title: "Add-on diagnostics — BarizzyHd" },
       { name: "description", content: "End-to-end health check of every bundled Stremio add-on and Nuvio provider pack." },
-      { property: "og:title", content: "Add-on diagnostics — WuHubHD" },
+      { property: "og:title", content: "Add-on diagnostics — BarizzyHd" },
       { property: "og:description", content: "Verify Yoru, D3adlyRocket and every Stremio manifest with per-provider diagnostics." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

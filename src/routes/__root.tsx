@@ -89,22 +89,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "WuHubHD — Premium OLED Streaming for Movies & TV" },
+      { title: "BarizzyHd — Premium OLED Streaming for Movies & TV" },
       {
         name: "description",
         content:
-          "WuHubHD is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery.",
+          "BarizzyHd is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery.",
       },
       { name: "theme-color", content: "#000000" },
-      { property: "og:title", content: "WuHubHD — Premium OLED Streaming for Movies & TV" },
+      { property: "og:title", content: "BarizzyHd — Premium OLED Streaming for Movies & TV" },
       {
         property: "og:description",
-        content: "WuHubHD is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery.",
+        content: "BarizzyHd is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "WuHubHD — Premium OLED Streaming for Movies & TV" },
-      { name: "twitter:description", content: "WuHubHD is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery." },
+      { name: "twitter:title", content: "BarizzyHd — Premium OLED Streaming for Movies & TV" },
+      { name: "twitter:description", content: "BarizzyHd is a minimalist OLED-black streaming experience with instant playback for Movies, TV Shows, Animes, and Live Discovery." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b99555af-9638-48ce-b51d-ba0f2a4fb568" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b99555af-9638-48ce-b51d-ba0f2a4fb568" },
     ],

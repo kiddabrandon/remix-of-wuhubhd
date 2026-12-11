@@ -55,7 +55,7 @@ export const ADDON_TIMEOUT_MS = 5_000;
 
 /**
  * Builds an SPlayer deep link for magnet / raw torrent sources. SPlayer is the
- * only external player WuHubHD hands off to.
+ * only external player BarizzyHd hands off to.
  */
 export function externalPlayerUrl(url: string) {
   return `splayer://play?url=${encodeURIComponent(url)}`;

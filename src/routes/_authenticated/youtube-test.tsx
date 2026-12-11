@@ -5,13 +5,13 @@ import { CheckCircle2, Circle, ClipboardList } from "lucide-react";
 export const Route = createFileRoute("/_authenticated/youtube-test")({
   head: () => ({
     meta: [
-      { title: "YouTube & Party QA Checklist — WuHubHD" },
+      { title: "YouTube & Party QA Checklist — BarizzyHd" },
       {
         name: "description",
         content:
-          "Step-by-step checks for YouTube trailers, party server-selection sync and the chat overlay in WuHubHD.",
+          "Step-by-step checks for YouTube trailers, party server-selection sync and the chat overlay in BarizzyHd.",
       },
-      { property: "og:title", content: "YouTube & Party QA Checklist — WuHubHD" },
+      { property: "og:title", content: "YouTube & Party QA Checklist — BarizzyHd" },
       {
         property: "og:description",
         content: "Verify trailers, party sync and chat behaviour before every release.",

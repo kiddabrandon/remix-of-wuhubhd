@@ -7,7 +7,7 @@ export function ReleaseReminders() {
   useEffect(() => {
     const check = () => {
       for (const r of takeDueReminders()) {
-        const msg = `${r.title} is out now on WuHubHD!`;
+        const msg = `${r.title} is out now on BarizzyHd!`;
         toast.success(msg, {
           action: { label: "Watch", onClick: () => (window.location.href = `/watch/${r.type}/${r.id}`) },
         });

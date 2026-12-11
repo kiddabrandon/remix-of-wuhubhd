@@ -14,12 +14,12 @@ export const Route = createFileRoute("/_authenticated/youtube/$id")({
   validateSearch: (s: unknown) => WatchSearchSchema.parse(s),
   head: () => ({
     meta: [
-      { title: "Watch on YouTube — WuHubHD" },
-      { name: "description", content: "Play a YouTube video or Short inside WuHubHD with related results." },
-      { property: "og:title", content: "Watch on YouTube — WuHubHD" },
+      { title: "Watch on YouTube — BarizzyHd" },
+      { name: "description", content: "Play a YouTube video or Short inside BarizzyHd with related results." },
+      { property: "og:title", content: "Watch on YouTube — BarizzyHd" },
       {
         property: "og:description",
-        content: "Full-screen YouTube playback with related videos, inside WuHubHD.",
+        content: "Full-screen YouTube playback with related videos, inside BarizzyHd.",
       },
       { property: "og:type", content: "video.other" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,6 +1,6 @@
-// CinehubHD lightweight service worker.
+// BarizzyHd lightweight service worker.
 // Strategy: network-first for navigations, cache-first for hashed static assets.
-const CACHE = "wuhubhd-shell-v5";
+const CACHE = "barizzyhd-shell-v6";
 const SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

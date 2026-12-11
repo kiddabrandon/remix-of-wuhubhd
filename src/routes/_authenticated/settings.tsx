@@ -7,8 +7,8 @@ import { ACCENTS, AVATAR_PRESETS, useApp } from "@/lib/app-store";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — WuHubHD" },
-      { name: "description", content: "Customize your WuHubHD experience." },
+      { title: "Settings — BarizzyHd" },
+      { name: "description", content: "Customize your BarizzyHd experience." },
     ],
   }),
   component: Settings,

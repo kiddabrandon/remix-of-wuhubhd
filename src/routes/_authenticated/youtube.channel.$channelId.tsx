@@ -9,10 +9,10 @@ import { youtubeChannel, youtubeChannelShorts } from "@/lib/youtube.functions";
 export const Route = createFileRoute("/_authenticated/youtube/channel/$channelId")({
   head: () => ({
     meta: [
-      { title: "YouTube Channel — WuHubHD" },
-      { name: "description", content: "Browse a YouTube channel's recent uploads inside WuHubHD." },
-      { property: "og:title", content: "YouTube Channel — WuHubHD" },
-      { property: "og:description", content: "View channel info and recent videos without leaving WuHubHD." },
+      { title: "YouTube Channel — BarizzyHd" },
+      { name: "description", content: "Browse a YouTube channel's recent uploads inside BarizzyHd." },
+      { property: "og:title", content: "YouTube Channel — BarizzyHd" },
+      { property: "og:description", content: "View channel info and recent videos without leaving BarizzyHd." },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
     ],

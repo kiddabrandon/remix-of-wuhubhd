@@ -14,7 +14,7 @@ export function WuHubLogo({ className = "" }: { className?: string }) {
         W
       </span>
       <span className="font-display text-lg font-bold tracking-tight text-foreground">
-        cinehub<span style={{ color: "var(--accent-hex, #00D8FF)" }}>HD</span>
+        Barizzy<span style={{ color: "var(--accent-hex, #00D8FF)" }}>HD</span>
       </span>
     </span>
   );
